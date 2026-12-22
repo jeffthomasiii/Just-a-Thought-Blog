@@ -13,9 +13,9 @@ public class MainActivity extends Activity {
  private void external(Uri u){String s=u.getScheme(); if(!("https".equals(s)||"http".equals(s)||"mailto".equals(s)||"tel".equals(s)))return; try{startActivity(new Intent(Intent.ACTION_VIEW,u));}catch(Exception e){Toast.makeText(this,"No compatible app found",Toast.LENGTH_SHORT).show();}}
  @Override public void onCreate(Bundle state){super.onCreate(state);
  LinearLayout root=new LinearLayout(this); root.setOrientation(1); root.setBackgroundColor(0xffF6F1E7);
- root.setOnApplyWindowInsetsListener((v,i)->{android.graphics.Insets a=i.getInsets(WindowInsets.Type.systemBars());v.setPadding(a.left,a.top,a.right,a.bottom);return i;});
+ if(android.os.Build.VERSION.SDK_INT>=30)root.setOnApplyWindowInsetsListener((v,i)->{android.graphics.Insets a=i.getInsets(WindowInsets.Type.systemBars());v.setPadding(a.left,a.top,a.right,a.bottom);return i;});
  if(android.os.Build.VERSION.SDK_INT<30)root.setOnApplyWindowInsetsListener((v,i)->{v.setPadding(i.getSystemWindowInsetLeft(),i.getSystemWindowInsetTop(),i.getSystemWindowInsetRight(),i.getSystemWindowInsetBottom());return i;});
- web=new WebView(this); WebSettings s=web.getSettings();s.setJavaScriptEnabled(true);s.setDomStorageEnabled(true);s.setAllowFileAccess(false);s.setAllowContentAccess(false);s.setMixedContentMode(WebSettings.MIXED_CONTENT_NEVER);s.setMediaPlaybackRequiresUserGesture(true);
+ web=new WebView(this); WebSettings s=web.getSettings();s.setJavaScriptEnabled(true);s.setDomStorageEnabled(true);s.setAllowFileAccess(false);s.setAllowContentAccess(false);s.setMixedContentMode(WebSettings.MIXED_CONTENT_NEVER_ALLOW);s.setMediaPlaybackRequiresUserGesture(true);
  web.setWebViewClient(new WebViewClient(){@Override public boolean shouldOverrideUrlLoading(WebView v,WebResourceRequest req){if(!req.isForMainFrame())return false;Uri u=req.getUrl();if(trusted(u))return false;external(u);return true;}});
  web.setWebChromeClient(new WebChromeClient());
  root.addView(web,new LinearLayout.LayoutParams(-1,0,1));
